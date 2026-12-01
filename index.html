@@ -55,26 +55,127 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* garland */
-  .garland {
+  /* ===== NEW GARLAND ===== */
+  .vb-h4n-wrap {
     position: fixed;
-    top: 0; left: 0; width: 100%;
-    height: 64px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    overflow: hidden;
+    background: transparent;
     z-index: 30;
     pointer-events: none;
   }
-  .garland svg { width: 100%; height: 100%; display: block; }
-  .garland .wire { fill: none; stroke: #3a3026; stroke-width: 1.8; stroke-linecap: round; opacity: 0.85; }
-  .garland .cap { fill: #554836; }
-  .garland .shine { fill: rgba(255,255,255,0.32); }
-  .garland .c-red   { animation: pR 3s ease-in-out infinite; }
-  .garland .c-gold  { animation: pG 3s ease-in-out infinite .45s; }
-  .garland .c-green { animation: pN 3s ease-in-out infinite .9s; }
-  .garland .c-blue  { animation: pB 3s ease-in-out infinite 1.35s; }
-  @keyframes pR { 0%,100%{fill:#4a1512} 50%{fill:#ff3a2e;filter:drop-shadow(0 0 8px #ff3a2e)} }
-  @keyframes pG { 0%,100%{fill:#4a3e12} 50%{fill:#ffce3a;filter:drop-shadow(0 0 8px #ffce3a)} }
-  @keyframes pN { 0%,100%{fill:#123a22} 50%{fill:#2fd05e;filter:drop-shadow(0 0 8px #2fd05e)} }
-  @keyframes pB { 0%,100%{fill:#12354a} 50%{fill:#3aa0ff;filter:drop-shadow(0 0 8px #3aa0ff)} }
+
+  .vb-h4n,
+  .vb-h4n * { box-sizing: border-box; }
+
+  .vb-h4n {
+    position: relative;
+    width: 100%;
+    height: 88px;
+    background: transparent;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+   .vb-h4n::before {
+    display: none;
+  }
+
+  .vb-h4n__svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .vb-h4n__wire {
+    fill: none;
+    stroke: #1a4a1a;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.96;
+  }
+
+  .vb-h4n__wire-shine {
+    fill: none;
+    stroke: #3a7a2a;
+    stroke-width: 0.4;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+
+  .vb-h4n__pin { fill: #0d2a0d; }
+
+  .vb-h4n__stem {
+    stroke: #1a4a1a;
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    opacity: 0.92;
+  }
+
+  .vb-h4n__glow {
+    filter: blur(6px);
+    animation: vb-h4n-glow var(--h4n-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--h4n-del, 0s);
+  }
+
+  .vb-h4n__glow-inner {
+    filter: blur(2.5px);
+    animation: vb-h4n-glow-inner var(--h4n-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--h4n-del, 0s);
+  }
+
+  .vb-h4n__bulb,
+  .vb-h4n__highlight {
+    animation: vb-h4n-blink var(--h4n-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--h4n-del, 0s);
+  }
+
+  .vb-h4n__highlight { fill: rgba(255,255,255,0.92); }
+
+  .vb-h4n__star {
+    fill: rgba(255,255,255,0.75);
+    animation: vb-h4n-twinkle var(--h4n-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--h4n-del, 0s);
+  }
+
+  @keyframes vb-h4n-blink {
+    0%,100% { opacity: 0.35; }
+    45%,55% { opacity: 1; }
+  }
+
+  @keyframes vb-h4n-glow {
+    0%,100% { opacity: 0; }
+    45%,55% { opacity: 0.5; }
+  }
+
+  @keyframes vb-h4n-glow-inner {
+    0%,100% { opacity: 0.05; }
+    45%,55% { opacity: 0.65; }
+  }
+
+  @keyframes vb-h4n-twinkle {
+    0%,100% { opacity: 0.08; }
+    50% { opacity: 0.7; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vb-h4n__bulb,
+    .vb-h4n__highlight,
+    .vb-h4n__glow,
+    .vb-h4n__glow-inner,
+    .vb-h4n__star {
+      animation: none;
+    }
+    .vb-h4n__bulb { opacity: 0.92; }
+    .vb-h4n__glow { opacity: 0.35; }
+    .vb-h4n__glow-inner { opacity: 0.45; }
+    .vb-h4n__star { opacity: 0.5; }
+  }
 
   /* snow */
   .flake {
@@ -104,7 +205,7 @@
   .header {
     flex-shrink: 0;
     text-align: center;
-    padding: 68px 16px 14px;
+    padding: 78px 16px 14px;
   }
   .header h1 {
     font-family: 'Great Vibes', cursive;
@@ -310,7 +411,14 @@
 </style>
 </head>
 <body>
-<div class="garland" id="garland"></div>
+
+<!-- NEW GARLAND -->
+<div class="vb-h4n-wrap">
+  <section class="vb-h4n" id="vb-h4n">
+    <svg class="vb-h4n__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  </section>
+</div>
+
 <div id="snow"></div>
 
 <div class="app">
@@ -480,75 +588,170 @@ document.getElementById('bar').addEventListener('click', e => {
   audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
 });
 
-/* garland — enlarged for mobile */
-(function () {
-  const g = document.getElementById('garland');
-  if (!g) return;
-  const colors = ['c-red', 'c-gold', 'c-green', 'c-blue'];
-  
-  function q(x1,y1,cx,cy,x2,y2,t) {
-    const u = 1 - t;
-    return { 
-      x: u*u*x1 + 2*u*t*cx + t*t*x2, 
-      y: u*u*y1 + 2*u*t*cy + t*t*y2 
-    };
-  }
+/* ===== NEW GARLAND SCRIPT ===== */
+(function(){
+  var root = document.getElementById('vb-h4n');
+  if (!root) return;
+  var svg = root.querySelector('.vb-h4n__svg');
+  if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var C = [
+    {c:'#ff3b3b'},
+    {c:'#ffc940'},
+    {c:'#3ec5ff'},
+    {c:'#5cff8c'},
+    {c:'#ff66c4'},
+    {c:'#7afcd2'},
+    {c:'#fff0c4'}
+  ];
+  var raf = null;
 
-  function build() {
-    const w = Math.max(window.innerWidth, 320);
-    const h = 64;
-    const arcsN = 2;
-    const bulbsN = 8;
-    const margin = w * 0.02;
-    const seg = (w - margin * 2) / arcsN;
-    const sag = h * 0.52;
-    const arcs = [];
+  function build(){
+    var W = root.clientWidth, H = root.clientHeight;
+    if (W < 1 || H < 1) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    for (let i = 0; i < arcsN; i++) {
-      const x1 = margin + seg * i;
-      const x2 = margin + seg * (i + 1);
-      const y = h * 0.18;
-      arcs.push({ x1, y1: y, cx: (x1 + x2) / 2, cy: y + sag, x2, y2: y });
+    var archCount = Math.max(3, Math.round(W / 170));
+    var pinStep = W / archCount;
+    var sag = Math.max(20, Math.min(H * 0.55, 58));
+    var startY = Math.max(5, H * 0.13);
+    var stemLen = Math.max(4, H * 0.06);
+    var bulbR = Math.max(3.2, Math.min(H * 0.052, 5.5));
+    var glowR = bulbR * 3.6;
+    var glowInnerR = bulbR * 2.0;
+
+    var d = 'M 0 ' + startY;
+    for (var a = 0; a < archCount; a++) {
+      var cx = (a + 0.5) * pinStep;
+      var x2 = (a + 1) * pinStep;
+      d += ' Q ' + cx + ' ' + (startY + sag) + ' ' + x2 + ' ' + startY;
+    }
+    var wire = document.createElementNS(NS, 'path');
+    wire.setAttribute('d', d);
+    wire.setAttribute('class', 'vb-h4n__wire');
+    svg.appendChild(wire);
+
+    var shine = document.createElementNS(NS, 'path');
+    var shineFull = 'M 0 ' + (startY - 0.4);
+    for (var a2 = 0; a2 < archCount; a2++) {
+      var cx2 = (a2 + 0.5) * pinStep;
+      var x2b = (a2 + 1) * pinStep;
+      shineFull += ' Q ' + cx2 + ' ' + (startY + sag - 0.6) + ' ' + x2b + ' ' + (startY - 0.4);
+    }
+    shine.setAttribute('d', shineFull);
+    shine.setAttribute('class', 'vb-h4n__wire-shine');
+    svg.appendChild(shine);
+
+    for (var p = 0; p <= archCount; p++) {
+      var px = p * pinStep;
+      var pin = document.createElementNS(NS, 'circle');
+      pin.setAttribute('cx', px.toFixed(2));
+      pin.setAttribute('cy', startY.toFixed(2));
+      pin.setAttribute('r', '1.4');
+      pin.setAttribute('class', 'vb-h4n__pin');
+      svg.appendChild(pin);
     }
 
-    let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">`;
-    
-    arcs.forEach(a => {
-      svg += `<path class="wire" d="M${a.x1.toFixed(1)} ${a.y1.toFixed(1)} Q ${a.cx.toFixed(1)} ${a.cy.toFixed(1)} ${a.x2.toFixed(1)} ${a.y2.toFixed(1)}" />`;
-    });
+    var bulbsPerArch = W >= 900 ? 5 : (W >= 500 ? 4 : 3);
+    var frag = document.createDocumentFragment();
+    var idx = 0;
+    for (var a3 = 0; a3 < archCount; a3++) {
+      var x0 = a3 * pinStep;
+      var x2c = (a3 + 1) * pinStep;
+      var midX = (x0 + x2c) / 2;
+      for (var i = 0; i < bulbsPerArch; i++) {
+        var t = (i + 0.5) / bulbsPerArch;
+        var xb = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * midX + t * t * x2c;
+        var yPath = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * (startY + sag) + t * t * startY;
+        var yBulb = yPath + stemLen + bulbR;
+        var color = C[idx % C.length];
+        idx++;
+        var dur = (3 + Math.random() * 2.5).toFixed(2);
+        var del = (Math.random() * 4).toFixed(2);
 
-    const s = h / 58;
+        var stem = document.createElementNS(NS, 'line');
+        stem.setAttribute('x1', xb.toFixed(2));
+        stem.setAttribute('y1', yPath.toFixed(2));
+        stem.setAttribute('x2', xb.toFixed(2));
+        stem.setAttribute('y2', (yPath + stemLen).toFixed(2));
+        stem.setAttribute('class', 'vb-h4n__stem');
+        frag.appendChild(stem);
 
-    let bi = 0;
-    arcs.forEach(a => {
-      for (let i = 1; i <= bulbsN; i++) {
-        const p = q(a.x1, a.y1, a.cx, a.cy, a.x2, a.y2, i / (bulbsN + 1));
-        const cls = colors[bi++ % 4];
-        const topW = 9.5 * s;
-        const midW = 6.5 * s;
-        const len = 20 * s;
-        const capH = 4 * s;
+        var glow = document.createElementNS(NS, 'circle');
+        glow.setAttribute('cx', xb.toFixed(2));
+        glow.setAttribute('cy', yBulb.toFixed(2));
+        glow.setAttribute('r', glowR.toFixed(2));
+        glow.setAttribute('fill', color.c);
+        glow.setAttribute('class', 'vb-h4n__glow');
+        glow.style.setProperty('--h4n-dur', dur + 's');
+        glow.style.setProperty('--h4n-del', '-' + del + 's');
+        frag.appendChild(glow);
 
-        svg += `<g transform="translate(${p.x.toFixed(2)},${(p.y + 1.6*s).toFixed(2)})">
-          <rect class="cap" x="${(-topW*0.34).toFixed(2)}" y="${(-capH-0.5*s).toFixed(2)}" width="${(topW*0.68).toFixed(2)}" height="${capH.toFixed(2)}" rx="${(0.5*s).toFixed(2)}" />
-          <path class="${cls}" d="M ${(-topW/2).toFixed(2)} 0 
-            C ${(-topW/2).toFixed(2)} ${(len*0.25).toFixed(2)}, 
-              ${(-midW/2).toFixed(2)} ${(len*0.55).toFixed(2)}, 
-              0 ${len.toFixed(2)} 
-            C ${(midW/2).toFixed(2)} ${(len*0.55).toFixed(2)}, 
-              ${(topW/2).toFixed(2)} ${(len*0.25).toFixed(2)}, 
-              ${(topW/2).toFixed(2)} 0 Z" />
-          <ellipse class="shine" cx="${(-1.2*s).toFixed(2)}" cy="${(2.4*s).toFixed(2)}" rx="${(1.3*s).toFixed(2)}" ry="${(2.3*s).toFixed(2)}" />
-        </g>`;
+        var glowIn = document.createElementNS(NS, 'circle');
+        glowIn.setAttribute('cx', xb.toFixed(2));
+        glowIn.setAttribute('cy', yBulb.toFixed(2));
+        glowIn.setAttribute('r', glowInnerR.toFixed(2));
+        glowIn.setAttribute('fill', color.c);
+        glowIn.setAttribute('class', 'vb-h4n__glow-inner');
+        glowIn.style.setProperty('--h4n-dur', dur + 's');
+        glowIn.style.setProperty('--h4n-del', '-' + del + 's');
+        frag.appendChild(glowIn);
+
+        var bulb = document.createElementNS(NS, 'circle');
+        bulb.setAttribute('cx', xb.toFixed(2));
+        bulb.setAttribute('cy', yBulb.toFixed(2));
+        bulb.setAttribute('r', bulbR.toFixed(2));
+        bulb.setAttribute('fill', color.c);
+        bulb.setAttribute('class', 'vb-h4n__bulb');
+        bulb.style.setProperty('--h4n-dur', dur + 's');
+        bulb.style.setProperty('--h4n-del', '-' + del + 's');
+        frag.appendChild(bulb);
+
+        var hl = document.createElementNS(NS, 'circle');
+        hl.setAttribute('cx', (xb - bulbR * 0.33).toFixed(2));
+        hl.setAttribute('cy', (yBulb - bulbR * 0.4).toFixed(2));
+        hl.setAttribute('r', (bulbR * 0.27).toFixed(2));
+        hl.setAttribute('class', 'vb-h4n__highlight');
+        hl.style.setProperty('--h4n-dur', dur + 's');
+        hl.style.setProperty('--h4n-del', '-' + del + 's');
+        frag.appendChild(hl);
       }
-    });
+    }
 
-    svg += '</svg>';
-    g.innerHTML = svg;
-    g.style.height = h + 'px';
+    var starCount = Math.max(8, Math.round(W / 110));
+    for (var s = 0; s < starCount; s++) {
+      var sx = Math.random() * W;
+      var sy = Math.random() * H * 0.45;
+      var sr = (0.3 + Math.random() * 0.75).toFixed(2);
+      var sdur = (3 + Math.random() * 3).toFixed(2);
+      var sdel = (Math.random() * 4).toFixed(2);
+      var star = document.createElementNS(NS, 'circle');
+      star.setAttribute('cx', sx.toFixed(2));
+      star.setAttribute('cy', sy.toFixed(2));
+      star.setAttribute('r', sr);
+      star.setAttribute('class', 'vb-h4n__star');
+      star.style.setProperty('--h4n-dur', sdur + 's');
+      star.style.setProperty('--h4n-del', '-' + sdel + 's');
+      frag.appendChild(star);
+    }
+
+    svg.appendChild(frag);
   }
 
   build();
+  if (typeof ResizeObserver !== 'undefined') {
+    var ro = new ResizeObserver(function() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(build);
+    });
+    ro.observe(root);
+  } else {
+    window.addEventListener('resize', function() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(build);
+    }, { passive: true });
+  }
 })();
 
 /* snow */
